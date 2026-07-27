@@ -1,0 +1,117 @@
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  width: 100%;
+  height: 100%;
+}
+
+body {
+  margin: 0;
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+  background: transparent;
+}
+
+.music-button {
+  --size: 68px;
+  --button-bg: rgba(20, 20, 20, 0.66);
+  --button-border: #d8b15a;
+  --button-icon: #ffffff;
+
+  width: var(--size);
+  height: var(--size);
+  padding: 0;
+  border: 2px solid var(--button-border);
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  position: relative;
+
+  background: var(--button-bg);
+  color: var(--button-icon);
+  box-shadow:
+    0 8px 24px rgba(0, 0, 0, 0.22),
+    inset 0 0 0 1px rgba(255, 255, 255, 0.08);
+
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+  user-select: none;
+  transition:
+    transform 180ms ease,
+    background 180ms ease,
+    box-shadow 180ms ease;
+}
+
+.music-button:hover {
+  transform: scale(1.06);
+}
+
+.music-button:active {
+  transform: scale(0.96);
+}
+
+.music-button:focus-visible {
+  outline: 3px solid rgba(216, 177, 90, 0.45);
+  outline-offset: 4px;
+}
+
+.icon {
+  position: absolute;
+  font-family: Arial, sans-serif;
+  line-height: 1;
+}
+
+.play-icon {
+  font-size: 34px;
+  transform: translateY(-1px);
+}
+
+.pause-icon {
+  display: none;
+  font-size: 22px;
+  font-weight: 700;
+  letter-spacing: -4px;
+  transform: translateX(-2px);
+}
+
+.music-button.is-playing .play-icon {
+  display: none;
+}
+
+.music-button.is-playing .pause-icon {
+  display: block;
+}
+
+.music-button.is-playing {
+  animation: pulse 1.6s infinite;
+}
+
+@keyframes pulse {
+  0% {
+    box-shadow:
+      0 8px 24px rgba(0, 0, 0, 0.22),
+      0 0 0 0 rgba(216, 177, 90, 0.48);
+  }
+  70% {
+    box-shadow:
+      0 8px 24px rgba(0, 0, 0, 0.22),
+      0 0 0 16px rgba(216, 177, 90, 0);
+  }
+  100% {
+    box-shadow:
+      0 8px 24px rgba(0, 0, 0, 0.22),
+      0 0 0 0 rgba(216, 177, 90, 0);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .music-button,
+  .music-button.is-playing {
+    animation: none;
+    transition: none;
+  }
+}
